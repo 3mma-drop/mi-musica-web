@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love me not</title>
+
+    <style>
+        body {
+            background: linear-gradient(180deg, #0A0A0C 0%, #1A1A1D 40%, #C8C8CE 90%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .portada {
+            width: 450px;
+            margin-bottom: 20px;
+        }
+
+        #letra {
+            font-size: 50px;
+            color: #F5F3EE;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            margin-top: 40px;
+            transition: all 0.4s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- IMAGEN -->
+    <img src="maxresdefault.jpg" alt="Portada" class="portada">
+
+    <!-- MUSICA -->
+    <audio id="audio" controls>
+        <source src="musica/Love Me Not.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- LETRA -->
+    <div id="letra"></div>
+
+    <script>
+        const letra = [
+            { tiempo: 41, texto: "And, oh, it's hard to see you, but I wish you were right here" },
+            { tiempo: 46, texto: "Oh, it's hard to leave you when I get you everywhere" },
+            { tiempo: 50, texto: "All this time I'm thinking we could never be a pair" },
+            { tiempo: 54, texto: "Oh, no, I don't need you, but I miss you, come here" },
+            { tiempo: 58, texto: "And, oh, it's hard to see you, but I wish you were right here" },
+            { tiempo: 63, texto: "Oh, it's hard to leave you when I get you everywhere" },
+            { tiempo: 67, texto: "All this time I'm thinking I'm strong enough to sink it" },
+            { tiempo: 72, texto: "Oh, no, I don't need you, but I miss you, come here" }
+        ];
+
+        const audio = document.getElementById("audio");
+        const contenedor = document.getElementById("letra");
+
+        audio.ontimeupdate = () => {
+            const t = Math.floor(audio.currentTime);
+            const linea = letra.find(l => l.tiempo === t);
+            if (linea) {
+                contenedor.textContent = linea.texto;
+            }
+        };
+    </script>
+
+</body>
+</html>
